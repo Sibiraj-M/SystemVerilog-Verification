@@ -1,5 +1,7 @@
 # Class-based verification in SystemVerilog
 
+[Sibiraj M · RTL & Verification Portfolio](https://github.com/Sibiraj-M/Protocol/blob/main/PORTFOLIO.md) · [LinkedIn](https://www.linkedin.com/in/sibirajmuhunthan/)
+
 The [half-adder](01.Half_Adder) example follows a transaction from randomized inputs to a scoreboard verdict. The small DUT makes it easy to check the verification logic by hand.
 
 ## Follow one transaction
@@ -35,4 +37,4 @@ cp 01.Design.sv 10.Testbench.sv "$work/"
 
 The [full-adder example](02.Full_adder) currently contains the design, interface, transaction, generator and driver. The monitor, scoreboard and top-level testbench are still pending.
 
-[SystemVerilog language examples](https://github.com/Sibiraj-M/SystemVerilog) · [Protocol RTL](https://github.com/Sibiraj-M/Protocol) · [LinkedIn](https://www.linkedin.com/in/sibirajmuhunthan/)
+[SystemVerilog language examples](https://github.com/Sibiraj-M/SystemVerilog) · [Protocol RTL](https://github.com/Sibiraj-M/Protocol)
