@@ -1,8 +1,8 @@
-`include"transaction.sv"
-`include "Generator.sv"
-`include "driver.sv"
-`include "monitor.sv"
-`include "scoreboard.sv"
+`include "03.Transaction.sv"
+`include "04.Generator.sv"
+`include "05.Driver.sv"
+`include "06.Monitor.sv"
+`include "07.Scoreboard.sv"
 
 class environment;
   transaction trans;
@@ -11,8 +11,8 @@ class environment;
   monitor mon;
   scoreboard score;
   
-  mailbox gentodriv;
-  mailbox montosb;
+  mailbox #(transaction) gentodriv;
+  mailbox #(transaction) montosb;
   virtual inter interf;
   
    function new(virtual inter interf );

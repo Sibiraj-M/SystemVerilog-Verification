@@ -1,15 +1,15 @@
 class generator;
   transaction trans;
-  mailbox gentodriv;
+  mailbox #(transaction) gentodriv;
   
-  function new(mailbox gentodriv);
+  function new(mailbox #(transaction) gentodriv);
     this.gentodriv=gentodriv;
   endfunction
   
   task run();
-    trans=new();
     repeat(5) begin
-      trans.randomize();
+      trans=new();
+      if (trans.randomize() == 0) $fatal(1, "Randomization failed");
       gentodriv.put(trans);
       trans.display("GENERATOR");
       #3;

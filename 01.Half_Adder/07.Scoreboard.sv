@@ -1,8 +1,8 @@
 class scoreboard;
-  mailbox montosb;
+  mailbox #(transaction) montosb;
   transaction trans;
   
-  function new(mailbox montosb);
+  function new(mailbox #(transaction) montosb);
     this.montosb=montosb;
   endfunction
   
@@ -13,7 +13,7 @@ class scoreboard;
       if(((trans.a^trans.b)==trans.sum)&&((trans.a&trans.b)==trans.carry))
         $display("--------------P--A--S--S--------------");
       else
-        $display("--------------F--A--I--L--------------");
+        $fatal(1, "Half-adder mismatch");
     end
   endtask
 endclass

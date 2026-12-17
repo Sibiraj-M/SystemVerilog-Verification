@@ -1,5 +1,5 @@
-`include "test.sv"
-`include "interface.sv"
+`include "02.Interface.sv"
+`include "09.Test.sv"
 module testbench;
   inter interf();
   test tst(interf);

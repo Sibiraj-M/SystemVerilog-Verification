@@ -1,9 +1,9 @@
 class driver;
   transaction trans;
   virtual inter interf;
-  mailbox gentodriv;
+  mailbox #(transaction) gentodriv;
   
-  function new(virtual inter interf,mailbox gentodriv);
+  function new(virtual inter interf,mailbox #(transaction) gentodriv);
     this.interf=interf;
     this.gentodriv=gentodriv;
   endfunction

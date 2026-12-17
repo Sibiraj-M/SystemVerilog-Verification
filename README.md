@@ -13,28 +13,22 @@ The [half-adder](01.Half_Adder) example follows a transaction from randomized in
 
 The [saved transcript](01.Half_Adder/11.Output) shows five passing checks. For example, when both inputs are 1, the monitor reports sum 0 and carry 1. Random inputs can repeat, so five checks alone do not establish exhaustive coverage.
 
-## Run the half-adder in Questa
+## Exhaustive full-adder test
 
-Run in Bash from the repository root. The copies below match the case-sensitive include names used by the testbench.
+The [standalone testbench](02.Full_adder/06.Exhaustive_tb.sv) checks all eight combinations of A, B and carry in against a two-bit arithmetic sum. The class-based full-adder files are separate work in progress.
+
+## Reproduce both simulations
+
+Use Bash, Verilator 5.054, Make and a C++ compiler. From the repository root run
 
 ```bash
-work=$(mktemp -d)
-cd 01.Half_Adder
-cp 02.Interface.sv "$work/interface.sv"
-cp 03.Transaction.sv "$work/transaction.sv"
-cp 04.Generator.sv "$work/Generator.sv"
-cp 05.Driver.sv "$work/driver.sv"
-cp 06.Monitor.sv "$work/monitor.sv"
-cp 07.Scoreboard.sv "$work/scoreboard.sv"
-cp 08.Environment.sv "$work/ENVIRONMENT.sv"
-cp 09.Test.sv "$work/test.sv"
-cp 01.Design.sv 10.Testbench.sv "$work/"
-(cd "$work" && vlib work && vlog -sv 01.Design.sv 10.Testbench.sv &&
-  vsim -c testbench -do 'run -all; quit -f')
+bash run.sh
 ```
 
-## Full-adder status
+The [runner](run.sh) builds each test in a temporary directory and checks for its PASS line. A mismatch terminates the simulation. The half-adder generates five random transactions. Each transaction gets a fresh object so later randomization cannot change a queued item.
 
-The [full-adder example](02.Full_adder) currently contains the design, interface, transaction, generator and driver. The monitor, scoreboard and top-level testbench are still pending.
+| Top module | Recorded local result |
+| --- | --- |
+| `testbench` | PASS · 5 randomized checks |
+| `full_adder_tb` | PASS · all 8 input combinations |
 
-[SystemVerilog language examples](https://github.com/Sibiraj-M/SystemVerilog) · [Protocol RTL](https://github.com/Sibiraj-M/Protocol)
